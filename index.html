@@ -126,6 +126,33 @@ function activarAviso(){
     }
   });
 }
-</script>
+// CUADERNO
+let c = localStorage.getItem("miCuaderno");
+if(c){ document.getElementById("cuaderno").value = c; }
+function guardarCuaderno(){
+  let texto = document.getElementById("cuaderno").value;
+  localStorage.setItem("miCuaderno", texto);
+  document.getElementById("avisoCuaderno").innerText = "¡Guardado! 💜 Tu cuaderno quedó guardado en tu celular";
+}
+
+// CALENDARIO
+function guardarDia(){
+  let f = document.getElementById("fecha").value;
+  let n = document.getElementById("notaDia").value;
+  if(!f || !n){ alert("Elige una fecha y escribe tu intención"); return; }
+  let guardados = JSON.parse(localStorage.getItem("misDias") || "{}");
+  guardados[f] = n;
+  localStorage.setItem("misDias", JSON.stringify(guardados));
+  document.getElementById("avisoDia").innerText = "¡Intención guardada para el "+f+" ✨";
+  mostrarDias();
+}
+function mostrarDias(){
+  let guardados = JSON.parse(localStorage.getItem("misDias") || "{}");
+  let html = "<b>Mis intenciones guardadas:</b><br>";
+  for(let f in guardados){ html += "📅 " + f + " - " + guardados[f] + "<br>"; }
+  document.getElementById("listaDias").innerHTML = html;
+}
+mostrarDias();
+  </script>
 </body>
 </html>
