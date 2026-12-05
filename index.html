@@ -7,18 +7,22 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:image" content="icon.png">
-  <style>
-body{margin:0;font-family:sans-serif;background:#1a0f33;display:flex;justify-content:center;min-height:100vh}
-.contenedor{width:100%;max-width:520px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box}
-.contenedor{display:block !important;flex-direction:column !important;margin:auto !important;padding:10px !important;box-sizing:border-box !important;}
-.contenedor > div{width:100% !important;max-width:100% !important;flex:none !important;display:block !important;box-sizing:border-box !important;}
-    h1{color:#ffd700;font-size:26px;margin:10px 0}
+<style>
+body{margin:0;font-family:sans-serif;background:#1a0f33;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.contenedor{width:100%;max-width:520px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box;display:block}
+h1{color:#ffd700;font-size:26px;margin:10px 0}
 p{opacity:.9}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
-button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:18px;font-weight:bold;padding:16px 2px;cursor:pointer}
-button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
+.grid button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:18px;font-weight:bold;padding:16px 2px;cursor:pointer}
+.grid button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 #mensaje{background:white;color:#4b206e;border-radius:20px;padding:20px;margin-top:20px;min-height:120px}
 #mensaje h2{color:#7b4bb3;margin:0}
+.cuadro-blanco{background:white;border-radius:20px;padding:15px;margin-top:15px;color:#333;text-align:center;width:100%;box-sizing:border-box}
+.cuadro-blanco p{opacity:1;color:#555}
+.cuadro-blanco h3{color:#4b206e;margin:5px 0}
+.cuadro-blanco textarea, .cuadro-blanco input{width:100%;box-sizing:border-box;border-radius:10px;padding:10px;border:1px solid #ccc}
+.boton-morado{background:#7b2ff7;color:white;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;cursor:pointer}
+.boton-dorado{background:gold;color:#4b007a;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -26,34 +30,36 @@ button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 <img src="icon.png" style="width:110px;height:110px;border-radius:25px;border:2px solid #ffd700">
 <h1>✨ Espejo de Abundancia ✨</h1>
 <p>ELIGE LA SECUENCIA NUMÉRICA PARA REVELAR UN MENSAJE</p>
-<button onclick="activarAviso()" style="background:gold;color:#4b007a;padding:12px 20px;border-radius:20px;border:none;font-weight:bold;margin:10px;">🔔 Activa tu Recordatorio 11:11</button>
-  <div class="grid" id="botones"></div>
+<button onclick="activarAviso()" style="background:gold;color:#4b007a;padding:12px 20px;border-radius:20px;border:none;font-weight:bold;margin:10px;width:100%;font-size:16px;">🔔 Activa tu Recordatorio 11:11</button>
+<div class="grid" id="botones"></div>
 <div id="mensaje"><h2>Toca un número</h2><p>Y escucha tu mensaje y tu decreto.</p></div>
 <p style="font-size:12px;margin-top:20px">Regalo para ti ✨</p>
-</div>
-<!-- CUADERNO -->
-<div style="background:white;border-radius:20px;padding:15px;margin-top:15px;">
+
+<!-- CUADERNO - AHORA DENTRO, DEBAJO -->
+<div class="cuadro-blanco">
 <h3>📓 Mi Cuaderno de Manifestación</h3>
 <p style="font-size:13px;">Escribe tu deseo, tu gratitud o lo que sentiste hoy:</p>
-<textarea id="cuaderno" style="width:95%;height:100px;border-radius:10px;padding:10px;" placeholder="Hoy decreto que mi vida está llena de abundancia..."></textarea>
+<textarea id="cuaderno" style="height:100px;" placeholder="Hoy decreto que mi vida está llena de abundancia..."></textarea>
 <br>
-<button onclick="guardarCuaderno()" style="background:#7b2ff7;color:white;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;">💜 Guardar mi nota</button>
+<button onclick="guardarCuaderno()" class="boton-morado">💜 Guardar mi nota</button>
 <p id="avisoCuaderno" style="font-size:12px;color:green;"></p>
 </div>
 
-<!-- CALENDARIO -->
-<div style="background:white;border-radius:20px;padding:15px;margin-top:15px;">
+<!-- CALENDARIO - AHORA DENTRO, DEBAJO -->
+<div class="cuadro-blanco">
 <h3>📅 Calendario de Abundancia</h3>
 <p style="font-size:13px;">Elige un día y escribe tu intención:</p>
-<input type="date" id="fecha" style="padding:8px;border-radius:10px;">
+<input type="date" id="fecha">
 <br><br>
-<textarea id="notaDia" style="width:95%;height:60px;border-radius:10px;padding:10px;" placeholder="Este día voy a manifestar..."></textarea>
+<textarea id="notaDia" style="height:60px;" placeholder="Este día voy a manifestar..."></textarea>
 <br>
-<button onclick="guardarDia()" style="background:gold;color:#4b007a;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;">✨ Guardar intención del día</button>
+<button onclick="guardarDia()" class="boton-dorado">✨ Guardar intención del día</button>
 <p id="avisoDia" style="font-size:12px;"></p>
-<div id="listaDias" style="text-align:left;font-size:13px;margin-top:10px;"></div>
+<div id="listaDias" style="text-align:left;font-size:13px;margin-top:10px;color:#333;"></div>
 </div>
-  <script>
+
+</div>
+<script>
 const datos = {
 "111":{sign:"Tus pensamientos crean tu realidad. Piensa en abundancia.",decreto:"YO SOY ABUNDANCIA. MIS PENSAMIENTOS CREAN ORO."},
 "222":{sign:"Confía. Todo se está alineando para ti.",decreto:"YO CONFÍO. TODO SE ALINEA PARA MI BIEN."},
@@ -98,8 +104,8 @@ for(let num in datos){
   b.onclick=()=>{
     let d=datos[num];
     caja.innerHTML=`<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
-let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
-  let voz = new SpeechSynthesisUtterance(texto);
+    let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
+    let voz = new SpeechSynthesisUtterance(texto);
     voz.lang='es-ES'; voz.rate=0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(voz);
@@ -128,7 +134,6 @@ function activarAviso(){
     }
   });
 }
-// CUADERNO
 let c = localStorage.getItem("miCuaderno");
 if(c){ document.getElementById("cuaderno").value = c; }
 function guardarCuaderno(){
@@ -136,8 +141,6 @@ function guardarCuaderno(){
   localStorage.setItem("miCuaderno", texto);
   document.getElementById("avisoCuaderno").innerText = "¡Guardado! 💜 Tu cuaderno quedó guardado en tu celular";
 }
-
-// CALENDARIO
 function guardarDia(){
   let f = document.getElementById("fecha").value;
   let n = document.getElementById("notaDia").value;
@@ -155,6 +158,6 @@ function mostrarDias(){
   document.getElementById("listaDias").innerHTML = html;
 }
 mostrarDias();
-  </script>
+</script>
 </body>
 </html>
