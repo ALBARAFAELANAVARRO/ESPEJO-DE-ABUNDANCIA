@@ -29,7 +29,29 @@ button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 <div id="mensaje"><h2>Toca un número</h2><p>Y escucha tu mensaje y tu decreto.</p></div>
 <p style="font-size:12px;margin-top:20px">Regalo para ti ✨</p>
 </div>
-<script>
+<!-- CUADERNO -->
+<div style="background:white;border-radius:20px;padding:15px;margin-top:15px;">
+<h3>📓 Mi Cuaderno de Manifestación</h3>
+<p style="font-size:13px;">Escribe tu deseo, tu gratitud o lo que sentiste hoy:</p>
+<textarea id="cuaderno" style="width:95%;height:100px;border-radius:10px;padding:10px;" placeholder="Hoy decreto que mi vida está llena de abundancia..."></textarea>
+<br>
+<button onclick="guardarCuaderno()" style="background:#7b2ff7;color:white;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;">💜 Guardar mi nota</button>
+<p id="avisoCuaderno" style="font-size:12px;color:green;"></p>
+</div>
+
+<!-- CALENDARIO -->
+<div style="background:white;border-radius:20px;padding:15px;margin-top:15px;">
+<h3>📅 Calendario de Abundancia</h3>
+<p style="font-size:13px;">Elige un día y escribe tu intención:</p>
+<input type="date" id="fecha" style="padding:8px;border-radius:10px;">
+<br><br>
+<textarea id="notaDia" style="width:95%;height:60px;border-radius:10px;padding:10px;" placeholder="Este día voy a manifestar..."></textarea>
+<br>
+<button onclick="guardarDia()" style="background:gold;color:#4b007a;padding:10px 20px;border:none;border-radius:20px;font-weight:bold;margin-top:5px;">✨ Guardar intención del día</button>
+<p id="avisoDia" style="font-size:12px;"></p>
+<div id="listaDias" style="text-align:left;font-size:13px;margin-top:10px;"></div>
+</div>
+  <script>
 const datos = {
 "111":{sign:"Tus pensamientos crean tu realidad. Piensa en abundancia.",decreto:"YO SOY ABUNDANCIA. MIS PENSAMIENTOS CREAN ORO."},
 "222":{sign:"Confía. Todo se está alineando para ti.",decreto:"YO CONFÍO. TODO SE ALINEA PARA MI BIEN."},
