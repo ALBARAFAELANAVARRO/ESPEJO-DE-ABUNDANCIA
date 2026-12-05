@@ -5,22 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espejo de Abundancia</title>
 <style>
-body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:20px}
-h1{color:#ffd700;font-size:28px}
+body{margin:0;font-family:sans-serif;background:#1a0f33;display:flex;justify-content:center;min-height:100vh}
+.contenedor{width:100%;max-width:480px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box}
+h1{color:#ffd700;font-size:26px;margin:10px 0}
 p{opacity:.9}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
-button{background:rgba(255,255,255,.2);border:2px solid #ffd700;border-radius:20px;color:#ffd700;font-size:24px;font-weight:bold;padding:22px 5px;cursor:pointer;backdrop-filter:blur(5px)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
+button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:20px;font-weight:bold;padding:20px 2px;cursor:pointer}
 button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 #mensaje{background:white;color:#4b206e;border-radius:20px;padding:20px;margin-top:20px;min-height:120px}
 #mensaje h2{color:#7b4bb3;margin:0}
 </style>
 </head>
 <body>
+<div class="contenedor">
 <h1>✨ Espejo de Abundancia ✨</h1>
 <p>Elige un número, mi bella, para revelar su mensaje</p>
 <div class="grid" id="botones"></div>
 <div id="mensaje"><h2>Toca un número</h2><p>Y escucha tu mensaje y tu decreto, mi bella.</p></div>
-
+<p style="font-size:12px;margin-top:20px">Con amor, Alba 💜</p>
+</div>
 <script>
 const datos = {
 "11:11":{sign:"Portal abierto. Tus pensamientos se manifiestan rápido.",decreto:"YO SOY UN PORTAL DE MILAGROS. TODO LO QUE DESEO YA VIENE HACIA MÍ."},
