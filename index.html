@@ -6,11 +6,11 @@
 <title>Espejo de Abundancia</title>
 <style>
 body{margin:0;font-family:sans-serif;background:#1a0f33;display:flex;justify-content:center;min-height:100vh}
-.contenedor{width:100%;max-width:480px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box}
+.contenedor{width:100%;max-width:520px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box}
 h1{color:#ffd700;font-size:26px;margin:10px 0}
 p{opacity:.9}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
-button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:20px;font-weight:bold;padding:20px 2px;cursor:pointer}
+button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:18px;font-weight:bold;padding:16px 2px;cursor:pointer}
 button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 #mensaje{background:white;color:#4b206e;border-radius:20px;padding:20px;margin-top:20px;min-height:120px}
 #mensaje h2{color:#7b4bb3;margin:0}
@@ -26,7 +26,6 @@ button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
 </div>
 <script>
 const datos = {
-"11:11":{sign:"Portal abierto. Tus pensamientos se manifiestan rápido.",decreto:"YO SOY UN PORTAL DE MILAGROS. TODO LO QUE DESEO YA VIENE HACIA MÍ."},
 "111":{sign:"Tus pensamientos crean tu realidad. Piensa en abundancia.",decreto:"YO SOY ABUNDANCIA. MIS PENSAMIENTOS CREAN ORO."},
 "222":{sign:"Confía. Todo se está alineando para ti.",decreto:"YO CONFÍO. TODO SE ALINEA PARA MI BIEN."},
 "333":{sign:"Estás acompañada por tus ángeles y guías.",decreto:"YO SOY AMADA Y ACOMPAÑADA. NUNCA ESTOY SOLA."},
@@ -36,8 +35,31 @@ const datos = {
 "777":{sign:"Suerte divina. Estás en el camino correcto.",decreto:"YO SOY SUERTE DIVINA. TODO ME SALE BIEN."},
 "888":{sign:"Abundancia infinita viene hacia ti.",decreto:"YO SOY ABUNDANCIA, LIBRE DE DEUDAS. EL DINERO FLUYE HACIA MÍ."},
 "999":{sign:"Cierra un ciclo. Lo nuevo ya viene.",decreto:"YO CIERRO CON AMOR Y ABRO LA PUERTA A LO NUEVO."},
+"000":{sign:"Un nuevo comienzo infinito. Todo es posible.",decreto:"YO SOY INFINITAS POSIBILIDADES. TODO ES POSIBLE PARA MÍ."},
+"101":{sign:"Tu enfoque crea tu futuro. Mantente positiva.",decreto:"YO ENFOCO MI MENTE EN LO QUE DESEO Y LO ATRAIGO."},
+"121":{sign:"Mantén pensamientos positivos. Viene algo bueno.",decreto:"YO PIENSO EN POSITIVO Y ATRAIGO LO BUENO."},
+"212":{sign:"Confía en el proceso. Estás creando algo hermoso.",decreto:"YO CONFÍO EN EL PROCESO DE MI VIDA."},
+"505":{sign:"Prepárate para un cambio que te liberará.",decreto:"YO SOY LIBRE. EL CAMBIO ME HACE MÁS FUERTE."},
+"11:11":{sign:"Portal abierto. Tus pensamientos se manifiestan rápido.",decreto:"YO SOY UN PORTAL DE MILAGROS. TODO LO QUE DESEO YA VIENE HACIA MÍ."},
 "10:10":{sign:"Nuevo comienzo bendecido.",decreto:"YO SOY UN NUEVO COMIENZO. HOY EMPIEZA MI MEJOR VIDA."},
-"12:12":{sign:"Equilibrio perfecto entre cielo y tierra.",decreto:"YO SOY EQUILIBRIO. MI VIDA ESTÁ EN ARMONÍA."}
+"12:12":{sign:"Equilibrio perfecto entre cielo y tierra.",decreto:"YO SOY EQUILIBRIO. MI VIDA ESTÁ EN ARMONÍA."},
+"01:01":{sign:"Nuevo inicio. Tu idea está bendecida.",decreto:"YO INICIO CON FE. MI NUEVO CAMINO ESTÁ BENDECIDO."},
+"02:02":{sign:"Alguien te piensa con amor. La unión viene.",decreto:"YO SOY AMOR Y ATRAIGO AMOR VERDADERO."},
+"03:03":{sign:"Tus guías te hablan. Escucha tu intuición.",decreto:"YO ESCUCHO MI INTUICIÓN. SIEMPRE SÉ QUÉ HACER."},
+"04:04":{sign:"Protección total. No estás sola.",decreto:"YO SOY PROTEGIDA. MIS ÁNGELES ME CUIDAN."},
+"05:05":{sign:"Amor y cambio llegan juntos.",decreto:"YO ABRO MI CORAZÓN AL AMOR Y AL CAMBIO."},
+"06:06":{sign:"Equilibra tu corazón. Alguien piensa en ti.",decreto:"YO SOY AMOR EN EQUILIBRIO."},
+"07:07":{sign:"Suerte y éxito en camino.",decreto:"YO SOY ÉXITO. TODO ME SALE BIEN."},
+"08:08":{sign:"Dinero y prosperidad en camino.",decreto:"YO SOY PROSPERIDAD. EL DINERO LLEGA A MÍ CON FACILIDAD."},
+"09:09":{sign:"Cierra con amor. Lo mejor viene.",decreto:"YO SUELTO CON AMOR Y RECIBO LO MEJOR."},
+"13:13":{sign:"Transformación y renacimiento.",decreto:"YO RENAZCO MÁS FUERTE Y MÁS SABIA."},
+"14:14":{sign:"Enfoque y disciplina te llevan al éxito.",decreto:"YO SOY DISCIPLINA Y ÉXITO."},
+"15:15":{sign:"Un cambio amoroso se acerca.",decreto:"YO RECIBO EL AMOR QUE MEREZCO."},
+"21:21":{sign:"Tu sueño está cerca. No te rindas.",decreto:"YO NO ME RINDO. MI SUEÑO ESTÁ CERCA."},
+"22:22":{sign:"Todo se construye a tu favor. Gran momento.",decreto:"YO CONSTRUYO LA VIDA DE MIS SUEÑOS."},
+"1010":{sign:"Crecimiento espiritual y nuevos comienzos.",decreto:"YO CREZCO, AVANZO Y PROSPERO."},
+"1111":{sign:"Portal maestro. Pide tu deseo ahora.",decreto:"YO PIDO CON FE Y RECIBO CON GRATITUD."},
+"1212":{sign:"Manifestación y equilibrio total.",decreto:"YO MANIFIESTO TODO LO QUE DESEO EN ARMONÍA."}
 };
 const cont = document.getElementById('botones');
 const caja = document.getElementById('mensaje');
