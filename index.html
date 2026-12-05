@@ -82,6 +82,28 @@ let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
   };
   cont.appendChild(b);
 }
+function activarAviso(){
+  Notification.requestPermission().then(p=>{
+    if(p=="granted"){
+      alert("¡Listo! ✨ Ya te voy a avisar en cada hora espejo");
+      let avisados = [];
+      setInterval(()=>{
+        let ahora = new Date();
+        let h = String(ahora.getHours()).padStart(2,'0');
+        let m = String(ahora.getMinutes()).padStart(2,'0');
+        let hora = h+":"+m;
+        let espejos = ["11:11","22:22","10:10","21:21","12:12","03:33","01:01","02:02","04:44","05:55","13:13","14:14","15:15","20:20","23:23"];
+        if(espejos.includes(hora) && !avisados.includes(hora)){
+          avisados.push(hora);
+          new Notification("✨ Espejo de Abundancia ✨", {body:"¡Ya son las "+hora+"! Entra y toca tu número para recibir tu decreto de hoy 💜"});
+          setTimeout(()=>{ avisados = avisados.filter(x=>x!==hora); }, 60000);
+        }
+      }, 5000);
+    } else {
+      alert("Dale a Permitir para que te pueda avisar");
+    }
+  });
+}
 </script>
 </body>
 </html>
