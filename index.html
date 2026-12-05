@@ -73,20 +73,8 @@ for(let num in datos){
   b.onclick=()=>{
     let d=datos[num];
     caja.innerHTML=`<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
-let numVoz = num.replace(":"," coma ").split("").map(c=>{
-if(c=="0") return "cero ";
-if(c=="1") return "uno ";
-if(c=="2") return "dos ";
-if(c=="3") return "tres ";
-if(c=="4") return "cuatro ";
-if(c=="5") return "cinco ";
-if(c=="6") return "seis ";
-if(c=="7") return "siete ";
-if(c=="8") return "ocho ";
-if(c=="9") return "nueve ";
-return " ";
-}).join("");
-let texto = `Número ${numVoz}. ${d.sign} Y tu decreto es: ${d.decreto}`;    let voz = new SpeechSynthesisUtterance(texto);
+let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
+  let voz = new SpeechSynthesisUtterance(texto);
     voz.lang='es-ES'; voz.rate=0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(voz);
