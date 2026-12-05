@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espejo de Abundancia</title>
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:20px}
+h1{color:#ffd700;font-size:28px}
+p{opacity:.9}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+button{background:rgba(255,255,255,.2);border:2px solid #ffd700;border-radius:20px;color:#ffd700;font-size:24px;font-weight:bold;padding:22px 5px;cursor:pointer;backdrop-filter:blur(5px)}
+button:active{transform:scale(.95);background:#ffd700;color:#4b206e}
+#mensaje{background:white;color:#4b206e;border-radius:20px;padding:20px;margin-top:20px;min-height:120px}
+#mensaje h2{color:#7b4bb3;margin:0}
+</style>
+</head>
+<body>
+<h1>✨ Espejo de Abundancia ✨</h1>
+<p>Elige un número, mi bella, para revelar su mensaje</p>
+<div class="grid" id="botones"></div>
+<div id="mensaje"><h2>Toca un número</h2><p>Y escucha tu mensaje y tu decreto, mi bella.</p></div>
+
+<script>
+const datos = {
+"11:11":{sign:"Portal abierto. Tus pensamientos se manifiestan rápido.",decreto:"YO SOY UN PORTAL DE MILAGROS. TODO LO QUE DESEO YA VIENE HACIA MÍ."},
+"111":{sign:"Tus pensamientos crean tu realidad. Piensa en abundancia.",decreto:"YO SOY ABUNDANCIA. MIS PENSAMIENTOS CREAN ORO."},
+"222":{sign:"Confía. Todo se está alineando para ti.",decreto:"YO CONFÍO. TODO SE ALINEA PARA MI BIEN."},
+"333":{sign:"Estás acompañada por tus ángeles y guías.",decreto:"YO SOY AMADA Y ACOMPAÑADA. NUNCA ESTOY SOLA."},
+"444":{sign:"Estás protegida. Tus ángeles te rodean.",decreto:"YO SOY PROTEGIDA. ESTOY A SALVO Y EN PAZ."},
+"555":{sign:"Viene un gran cambio positivo.",decreto:"YO ABRAZO EL CAMBIO. LO NUEVO ME TRAE ABUNDANCIA."},
+"666":{sign:"Vuelve al amor. Equilibra tu corazón y tu mente.",decreto:"YO VUELVO AL AMOR. MI CORAZÓN ESTÁ EN EQUILIBRIO."},
+"777":{sign:"Suerte divina. Estás en el camino correcto.",decreto:"YO SOY SUERTE DIVINA. TODO ME SALE BIEN."},
+"888":{sign:"Abundancia infinita viene hacia ti.",decreto:"YO SOY ABUNDANCIA, LIBRE DE DEUDAS. EL DINERO FLUYE HACIA MÍ."},
+"999":{sign:"Cierra un ciclo. Lo nuevo ya viene.",decreto:"YO CIERRO CON AMOR Y ABRO LA PUERTA A LO NUEVO."},
+"10:10":{sign:"Nuevo comienzo bendecido.",decreto:"YO SOY UN NUEVO COMIENZO. HOY EMPIEZA MI MEJOR VIDA."},
+"12:12":{sign:"Equilibrio perfecto entre cielo y tierra.",decreto:"YO SOY EQUILIBRIO. MI VIDA ESTÁ EN ARMONÍA."}
+};
+const cont = document.getElementById('botones');
+const caja = document.getElementById('mensaje');
+for(let num in datos){
+  let b=document.createElement('button');
+  b.textContent=num;
+  b.onclick=()=>{
+    let d=datos[num];
+    caja.innerHTML=`<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
+    let texto = `Número ${num}. ${d.sign} Y tu decreto es: ${d.decreto}`;
+    let voz = new SpeechSynthesisUtterance(texto);
+    voz.lang='es-ES'; voz.rate=0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voz);
+  };
+  cont.appendChild(b);
+}
+</script>
+</body>
+</html>
