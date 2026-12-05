@@ -10,7 +10,9 @@
   <style>
 body{margin:0;font-family:sans-serif;background:#1a0f33;display:flex;justify-content:center;min-height:100vh}
 .contenedor{width:100%;max-width:520px;background:linear-gradient(180deg,#2d1b4e,#7b4bb3,#e8b4d8);color:white;text-align:center;padding:25px 18px;box-sizing:border-box}
-h1{color:#ffd700;font-size:26px;margin:10px 0}
+.contenedor{display:block !important;flex-direction:column !important;margin:auto !important;padding:10px !important;box-sizing:border-box !important;}
+.contenedor > div{width:100% !important;max-width:100% !important;flex:none !important;display:block !important;box-sizing:border-box !important;}
+    h1{color:#ffd700;font-size:26px;margin:10px 0}
 p{opacity:.9}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
 button{background:rgba(255,255,255,.25);border:2px solid #ffd700;border-radius:18px;color:#ffd700;font-size:18px;font-weight:bold;padding:16px 2px;cursor:pointer}
