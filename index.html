@@ -274,13 +274,7 @@ function mostrarDias(){
   document.getElementById("listaDias").innerHTML = html;
 }
 mostrarDias();
-function cambiarIdioma(idioma){
-  document.querySelectorAll('[data-es]').forEach(el => {
-    el.textContent = el.getAttribute('data-' + idioma);
-  });
-  document.documentElement.lang = idioma;
-  mostrarDias();
-}
+
 </script>
 </body>
 </html>
