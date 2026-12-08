@@ -153,7 +153,10 @@ function guardarDia(){
 }
 function mostrarDias(){
   let guardados = JSON.parse(localStorage.getItem("misDias") || "{}");
-  let html = "<b>Mis intenciones guardadas:</b><br>";
+  let titulo = document.documentElement.lang === 'en' 
+    ? "<b>My saved intentions:</b><br>" 
+    : "<b>Mis intenciones guardadas:</b><br>";
+  let html = titulo;
   for(let f in guardados){ html += "📅 " + f + " - " + guardados[f] + "<br>"; }
   document.getElementById("listaDias").innerHTML = html;
 }
