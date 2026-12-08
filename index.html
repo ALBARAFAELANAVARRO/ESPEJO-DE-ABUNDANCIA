@@ -65,7 +65,13 @@ p{opacity:.9}
 </div>
 <script>
 let idioma = 'es';
-const datos = {
+function cambiarIdioma(nuevo){
+  idioma = nuevo;
+  document.querySelectorAll('[data-es]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + nuevo);
+  });
+}
+  const datos = {
 "111":{
   es:{sign:"Tus pensamientos crean tu realidad. Piensa en abundancia.",decreto:"YO SOY ABUNDANCIA. MIS PENSAMIENTOS CREAN ORO."},
   en:{sign:"Your thoughts create your reality. Think in abundance.",decreto:"I AM ABUNDANCE. MY THOUGHTS CREATE GOLD."}
