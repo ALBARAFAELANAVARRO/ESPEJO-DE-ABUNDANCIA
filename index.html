@@ -204,11 +204,11 @@ for(let num in datos){
   let b=document.createElement('button');
   b.textContent=num;
   b.onclick=()=>{
-    let d=datos[num];
-    caja.innerHTML=`<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
-    let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
-    let voz = new SpeechSynthesisUtterance(texto);
-    voz.lang='es-ES'; voz.rate=0.9;
+   let d = datos[num][idioma];
+caja.innerHTML = `<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
+let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
+let voz = new SpeechSynthesisUtterance(texto);
+voz.lang = idioma === 'es' ? 'es-ES' : 'en-US'; voz.rate = 0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(voz);
   };
