@@ -220,9 +220,7 @@ for(let num in datos){
   b.textContent=num;
   b.onclick=()=>{
    let d = datos[num][idioma];
-caja.innerHTML = `<h2>${num}</h2><p><b>Significado:</b> ${d.sign}</p><p><b>Decreto:</b> ${d.decreto}</p>`;
-let texto = `${d.sign} Y tu decreto es: ${d.decreto}`;
-let voz = new SpeechSynthesisUtterance(texto);
+caja.innerHTML = `<h2>${num}</h2><p><b>${idioma==='es'?'Significado:':'Meaning:'}</b> ${d.sign}</p><p><b>${idioma==='es'?'Decreto:':'Decree:'}</b> ${d.decreto}</p>`; let texto = idioma==='es' ? `${d.sign} Y tu decreto es: ${d.decreto}` : `${d.sign} And your decree is: ${d.decreto}`;let voz = new SpeechSynthesisUtterance(texto);
 voz.lang = idioma === 'es' ? 'es-ES' : 'en-US'; voz.rate = 0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(voz);
