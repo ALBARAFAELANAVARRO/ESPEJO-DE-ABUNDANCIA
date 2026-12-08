@@ -48,17 +48,16 @@ p{opacity:.9}
 </div>
 <!-- CALENDARIO - AHORA DENTRO, DEBAJO -->
 <div class="cuadro-blanco">
-<h3>📅 Calendario de Abundancia</h3>
-<p style="font-size:13px;">Elige un día y escribe tu intención:</p>
+<h3 data-es="📅 Calendario de Abundancia" data-en="📅 Abundance Calendar">📅 Calendario de Abundancia</h3>
+<p style="font-size:13px;" data-es="Elige un día y escribe tu intención:" data-en="Choose a day and write your intention:">Elige un día y escribe tu intención:</p>
 <input type="date" id="fecha">
 <br><br>
-<textarea id="notaDia" style="height:60px;" placeholder="Este día voy a manifestar..."></textarea>
+<textarea id="notaDia" style="height:60px;" placeholder="Este día voy a manifestar..." data-ph-es="Este día voy a manifestar..." data-ph-en="This day I will manifest..."></textarea>
 <br>
-<button onclick="guardarDia()" class="boton-dorado">✨ Guardar intención del día</button>
+<button onclick="guardarDia()" class="boton-dorado" data-es="✨ Guardar intención del día" data-en="✨ Save intention of the day">✨ Guardar intención del día</button>
 <p id="avisoDia" style="font-size:12px;"></p>
 <div id="listaDias" style="text-align:left;font-size:13px;margin-top:10px;color:#333;"></div>
 </div>
-
 </div>
 <script>
 const datos = {
